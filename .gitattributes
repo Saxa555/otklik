@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+/index.html linguist-generated=true
+/Project.html linguist-generated=true
+/defense/Show.html linguist-generated=true
+/model/weights.json linguist-generated=true

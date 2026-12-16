@@ -1,0 +1,25 @@
+// Проверка без браузера, доступа в сеть и дополнительных пакетов.
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const model=require('../model/weights.json'),net=require('../model/net.js'),demo=require('../data/demo.json');
+const s=fs.readFileSync(path.join(__dirname,'../app/engine.js'),'utf8');
+const env=vm.createContext({TopicNet:net,MODEL:model});
+vm.runInContext(s+'\nthis.engine={classify,parseLines,proposal,suggested,BANK}',env);
+const {classify,parseLines,proposal,suggested,BANK}=env.engine;
+const rows=classify(demo);
+assert.equal(rows.length,12);assert.equal(new Set(rows.map(r=>r.id)).size,12);
+const group=k=>rows.filter(r=>r.type===k);
+assert.equal(group('cart').length,6);assert.equal(group('auth').length,3);assert.equal(group('good').length,2);assert.equal(group('wish').length,1);
+assert.equal(Object.keys(BANK).filter(k=>BANK[k][1]&&group(k).length>=2).length,2);
+assert.equal(rows.filter(r=>r.approved).length,0);
+assert.equal(new Set(rows.map(r=>r.reply)).size,12);
+assert(rows.every(r=>r.reply.length&&r.reply.length<300));
+assert.match(rows.find(r=>r.id==='R02').reply,/офис/);
+const task=proposal('cart',group('cart'));
+assert.match(task.title,/смене адреса/);assert.match(task.step,/обоим адресам/);assert.equal(task.stage,0);
+assert.equal(parseLines('  3 | Пример отзыва  \n\nВторой пример')[0].rating,3);
+assert.equal(parseLines('Без оценки')[0].rating,0);
+assert.equal(classify(parseLines('1|12345'))[0].type,'other');
+assert.equal(classify(parseLines('1|Отличное приложение'))[0].type,'other');
+assert.throws(()=>parseLines(''));assert.throws(()=>parseLines('2 | '));assert.throws(()=>parseLines('а'.repeat(2501)));
+assert.throws(()=>parseLines('Текст\n'.repeat(1001)));assert.equal(classify(parseLines('Проверка входа\n'.repeat(1000))).length,1000);
+console.log('Проверены 12 исходных отзывов, разные черновики, 2 карточки, противоречивая оценка и границы ввода.');

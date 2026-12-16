@@ -1,0 +1,141 @@
+{
+  "total": 40,
+  "correct": 28,
+  "baseline": 28,
+  "agreed": 26,
+  "bothCorrect": 24,
+  "byTopic": {
+    "cart": 3,
+    "auth": 3,
+    "crash": 4,
+    "pay": 3,
+    "delivery": 4,
+    "push": 4,
+    "wish": 4,
+    "good": 3
+  },
+  "errors": [
+    {
+      "text": "Куда пропал мой набор продуктов",
+      "gold": "cart",
+      "predicted": "pay"
+    },
+    {
+      "text": "Перешёл на дачу и остался без покупок",
+      "gold": "cart",
+      "predicted": "push"
+    },
+    {
+      "text": "Пришедший код постоянно отклоняется",
+      "gold": "auth",
+      "predicted": "pay"
+    },
+    {
+      "text": "Не войти в приложение второй день",
+      "gold": "auth",
+      "predicted": "good"
+    },
+    {
+      "text": "Висит на логотипе после апдейта",
+      "gold": "crash",
+      "predicted": "pay"
+    },
+    {
+      "text": "Сняли сумму за один заказ дважды",
+      "gold": "pay",
+      "predicted": "delivery"
+    },
+    {
+      "text": "Невозможно расплатиться телефоном",
+      "gold": "pay",
+      "predicted": "auth"
+    },
+    {
+      "text": "Посылка до сих пор в пути",
+      "gold": "delivery",
+      "predicted": "wish"
+    },
+    {
+      "text": "Прислали пять одинаковых пушей",
+      "gold": "push",
+      "predicted": "good"
+    },
+    {
+      "text": "Очень не хватает фильтра по аллергенам",
+      "gold": "wish",
+      "predicted": "good"
+    },
+    {
+      "text": "Супер, всё понравилось",
+      "gold": "good",
+      "predicted": "push"
+    },
+    {
+      "text": "Ребята вы лучшие",
+      "gold": "good",
+      "predicted": "wish"
+    }
+  ],
+  "baselineErrors": [
+    {
+      "text": "Перешёл на дачу и остался без покупок",
+      "gold": "cart",
+      "predicted": "wish"
+    },
+    {
+      "text": "Не заходит в учётку",
+      "gold": "auth",
+      "predicted": "pay"
+    },
+    {
+      "text": "Пришедший код постоянно отклоняется",
+      "gold": "auth",
+      "predicted": "push"
+    },
+    {
+      "text": "Не войти в приложение второй день",
+      "gold": "auth",
+      "predicted": "crash"
+    },
+    {
+      "text": "Висит на логотипе после апдейта",
+      "gold": "crash",
+      "predicted": "good"
+    },
+    {
+      "text": "Перестало открываться после установки",
+      "gold": "crash",
+      "predicted": "push"
+    },
+    {
+      "text": "Невозможно расплатиться телефоном",
+      "gold": "pay",
+      "predicted": "auth"
+    },
+    {
+      "text": "Посылка до сих пор в пути",
+      "gold": "delivery",
+      "predicted": "push"
+    },
+    {
+      "text": "Прислали пять одинаковых пушей",
+      "gold": "push",
+      "predicted": "good"
+    },
+    {
+      "text": "Хватит спамить купонами",
+      "gold": "push",
+      "predicted": "pay"
+    },
+    {
+      "text": "Где версия для часов",
+      "gold": "wish",
+      "predicted": "delivery"
+    },
+    {
+      "text": "Ребята вы лучшие",
+      "gold": "good",
+      "predicted": "cart"
+    }
+  ]
+}

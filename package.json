@@ -1,0 +1,13 @@
+{
+  "name": "otklik",
+  "version": "1.0.0",
+  "description": "Локальный прототип разбора отзывов App Store для поддержки и продуктовой команды",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node app/build.cjs",
+    "train": "node model/train.cjs",
+    "benchmark": "node tests/benchmark.cjs",
+    "test": "node tests/smoke.cjs && node tests/audit.cjs && node tests/project.cjs"
+  }
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Отклик · Отзывы App Store</title><style>@@CSS@@</style></head>
+<body><header><nav class="wrap"><b class="brand"><i>✓</i>Отклик</b><span class="divider"></span><span class="navtxt">App Store</span><span class="push"></span><button id="reset">Пример</button><button id="load">Свои отзывы</button><button class="export" id="save">Скачать разбор ↓</button></nav></header>
+<main class="wrap"><div class="top"><div><div class="label" id="eyebrow"></div><h1 id="pageTitle"></h1></div><div id="stats"></div></div>
+<div id="desk"><aside><div class="row"><h2>Темы</h2><span class="hint" id="ntop"></span></div><div id="groups"></div><p class="note">Тему предложила локальная нейросеть. Откройте отзыв, чтобы исправить её или изменить ответ.</p></aside>
+<section class="reviews"><div class="row"><h2 id="rtitle">Отзывы</h2><button class="link" id="all">Все темы</button></div><div id="feed"></div></section>
+<article id="task"></article></div>
+<footer>Учебный прототип · Всё работает в этом окне. Ответы и задачи никуда не отправляются. Скачайте разбор перед закрытием.</footer>
+</main>
+<dialog id="detail"></dialog>
+<dialog id="importer"><div class="row"><h2>Разобрать свои отзывы</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><p>Один отзыв на строку, от 1 до 1 000 строк. В начале строки можно указать оценку от 1 до 5 и символ |. Используйте обезличенные данные на русском языке.</p><textarea id="raw" rows="9" maxlength="300000" placeholder="1 | Корзина пропала после смены адреса&#10;2 | Выбрал другой адрес и потерял корзину&#10;5 | Очень удобно, спасибо!"></textarea><p class="note">Новый набор заменит текущий разбор. Перед заменой сохраните нужные правки.</p><div id="err" role="alert"></div><button id="go" class="primary">Разобрать отзывы</button></dialog>
+<div id="toast" role="status" hidden></div>
+<script>@@NET@@</script><script>const MODEL=@@MODEL@@, DEMO=@@DEMO@@;
+@@ENGINE@@
+@@UI@@</script></body></html>

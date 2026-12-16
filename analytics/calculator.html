@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отклик · Как устроена экономика подписки</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5fa;color:#0f1931;font:16px/1.44 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #6c89ff;outline-offset:3px}a{color:#143aca}.wrap{max-width:1370px;width:93%;margin:auto}header{background:#101932;color:white}.brand{min-height:60px;display:flex;align-items:center;gap:15px}.brand strong{font-size:23px;letter-spacing:-.6px;color:#dcfb3c}.brand span{color:#e2e8ff;font-size:15px}.brand small{margin-left:auto;color:#c9d4eb;font-size:14px}h1{font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-1.35px;margin:27px 0 9px}h2,h3,p{margin:0}h2{font-size:21px;letter-spacing:-.45px}p.sub{color:#4b5c77;font-size:16px}.tools{margin:19px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tools button{background:white;border:1.5px solid #d6deed;border-radius:13px;font-size:16px;line-height:1.28;text-align:left;padding:13px 15px;font-weight:650;transition:none}.tools button:hover{border-color:#143be1}.tools small{display:block;font-weight:410;font-size:13px;color:#53617b;margin-top:5px}.tools button[aria-pressed=true]{background:#123be1;color:white;border-color:#123be1}.tools button[aria-pressed=true] small{color:#e6edff}.grid{display:grid;grid-template-columns:minmax(370px,38fr) minmax(0,62fr);gap:19px;align-items:start}.left,.right{min-width:0}.box,.right{background:#fff;border:1px solid #dce3ec;border-radius:18px;padding:23px}.head,.amounts,.top,.scen{display:flex;align-items:center;justify-content:space-between;gap:12px}.reset{font-weight:650;color:#123bdc;background:#eef2ff;border:0;border-radius:8px;font-size:14px;padding:8px 11px}.reset:hover{background:#dce6ff}.group{padding:0;margin:20px 0 0;border:none;min-width:0}.group legend{color:#123bd7;font-size:13px;letter-spacing:1.05px;text-transform:uppercase;font-weight:730;padding:0 0 5px}.field{display:grid;grid-template-columns:minmax(0,1fr) 105px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #e6eaf2}.field:last-child{border-bottom:0}.field label{font-size:15.5px;line-height:1.3;font-weight:645;display:block}.field .help,.small,.muted,.desc{color:#53637e;font-size:13.5px;line-height:1.38}.field .help{margin-top:4px}.num{display:flex;align-items:center;background:#f4f6fb;border:1px solid #ccd7e8;border-radius:9px;overflow:hidden;padding-right:10px;justify-content:flex-end;gap:5px}.num span{font-size:13px;color:#53627e}.num:focus-within{box-shadow:0 0 0 2px #4e6ffe}.num:has(:invalid){border-color:#bd361d;background:#fff2ec}.field.changed .num{border-color:#8ba3fc;background:#ebf0ff}.num input{width:100%;min-width:0;outline:none;border:none;background:transparent;text-align:right;font-size:16px;padding:9px 0 9px 4px;font-weight:600;appearance:textfield;-moz-appearance:textfield}.num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}summary{cursor:pointer;color:#153cd8;font-weight:650;font-size:15px}details{margin-top:16px;padding-top:16px;border-top:1px solid #e0e6f0}details p{margin-top:9px}.note{margin:14px 0 0;color:#51617b;font-size:13.5px}.small{display:block;margin:6px 0 0}.status{background:#edf1ff;color:#1237ce;display:inline-block;font-size:13px;font-weight:650;padding:5px 10px;border-radius:6px;max-width:47%;text-align:right}.hero{background:#102eac;color:white;border-radius:14px;margin:16px 0 0;padding:17px 19px 16px}.hero.loss{background:#70273b}.hero.zero{background:#213657}.amounts{align-items:flex-start}.amounts>div{flex:1;min-width:0}.amounts>div+div{padding-left:22px;border-left:1px solid #ffffff47}.amounts span{display:block;color:#f1f4ff;font-size:14px;line-height:1.3}.amounts b{display:block;color:#ddfd3b;font-size:clamp(24px,2.7vw,38px);letter-spacing:-.8px;line-height:1.18;margin-top:5px;overflow-wrap:anywhere}.amounts>div+div b,.loss .amounts b,.zero .amounts b{color:#fff}.hero .formula{margin-top:14px;border-top:1px solid #ffffff47;padding-top:11px;font-size:17px;font-weight:650}.explain{margin:15px 0 21px}.explain h3{margin:0 0 5px;font-size:17px}.explain p{color:#34445f;font-size:15px}.equation{display:grid;gap:5px}.equation .value{color:#182a60;font-weight:680;white-space:nowrap}.compare{border-top:1px solid #e0e6ef;padding-top:17px}.compare h3{font-size:19px;letter-spacing:-.25px}.compare .desc{margin:4px 0 12px}.scroller{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.25}th,td{text-align:right;border-bottom:1px solid #e3e8f0;padding:10px 8px;vertical-align:middle}thead th{color:#455675;font-size:13px;font-weight:600;background:#f4f6fb}thead th b{display:block;color:#101932;font-size:14px;margin-bottom:3px}th:first-child,td:first-child{text-align:left;padding-left:9px;width:52%}td:not(:first-child){white-space:nowrap}td:first-child b{font-weight:620}td small{font-size:12.8px;color:#53637a;display:block;margin-top:4px;line-height:1.33}tr.subtotal td{background:#eef2ff;font-weight:680}tr.subtotal td small{font-weight:400}.summary td{font-weight:710;background:#e7edf9;color:#10224a;border-bottom:0;font-size:16px}.summary td:last-child,.summary td:nth-child(2){font-size:17px}.summary td small{font-weight:400}.neg{color:#a72933!important}.pos{color:#086a47!important}.hints{margin-top:17px}.hints div{padding:12px 0;border-bottom:1px solid #e6eaf2}.hints div:last-child{border:0}.hints h3{font-size:16px;font-weight:680;margin-bottom:4px}.hints p{font-size:14px;color:#4a5c78;line-height:1.44}.hints b{color:#142b66}.term{padding:12px 15px;border-radius:10px;color:#192f65;background:#eef3ff;margin-top:16px;font-size:14px}.term b{color:#1338bf}.bad{border-radius:12px;background:#fff0eb;padding:19px;color:#952f16;margin-top:20px}.source{font-size:13px;color:#55657b;margin:18px 0 34px}.source a{color:inherit}.box .note a{color:#173aca}.pill{font-size:12px;font-weight:660;letter-spacing:.55px;margin-bottom:9px;color:#dcfb3b;text-transform:uppercase}.loss .pill,.zero .pill{color:#ffe7c2}#advanced .field{grid-template-columns:minmax(0,1fr) 120px}.nojs{margin:20px auto;color:#a02521}button,#advanced,summary{touch-action:manipulation}[hidden]{display:none!important}
+@media(min-width:1500px){body{font-size:17px}td{padding:11px 9px}.field label{font-size:16px}.field .help{font-size:14px}}
+@media(max-width:1120px){.wrap{width:95%}.grid{grid-template-columns:minmax(314px,38fr) minmax(0,62fr);gap:12px}.box,.right{padding:16px}.tools button{font-size:14px;padding:12px}.field{grid-template-columns:minmax(0,1fr) 91px;gap:8px}.field label{font-size:14px}.field .help{font-size:12.8px}.amounts b{font-size:28px}.amounts span{font-size:13px}.head h2{font-size:18px}.hero{padding:15px}td,th{padding:9px 6px;font-size:14px}.status{font-size:12px}.num input{font-size:15px}.amounts>div+div{padding-left:13px}.summary td{font-size:14px}.summary td:last-child,.summary td:nth-child(2){font-size:15px}}
+@media(max-width:830px){.grid{display:flex;flex-direction:column}.left,.right{width:100%}.right{order:-1}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.brand small{display:none}.brand{min-height:50px}.wrap{width:94%}#jump{display:block!important}.grid>.left{scroll-margin:10px}.box,.right{padding:17px}h1{margin-top:22px;font-size:29px;letter-spacing:-.65px}.tools button{padding:12px 10px}.tools small{font-size:12.5px}.amounts b{font-size:26px}.hero .formula{font-size:15px}.jump{display:inline-block;text-decoration:none;background:#eef2ff;color:#143bdf;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:640;margin-top:11px}p.sub{font-size:14px}.field{grid-template-columns:minmax(0,1fr) 104px}.field .help{font-size:13.5px}.field label{font-size:15px}table{font-size:14px}.status{max-width:44%}.brand span{font-size:14px}#back{display:inline-block!important}.tools{margin:13px 0}#back{border:1px solid #9db5ff}#jump{margin-bottom:13px;margin-top:0}.status{overflow-wrap:anywhere}}
+@media(max-width:530px){.head h2{font-size:17px;line-height:1.23}.brand span{font-size:13px}.brand strong{font-size:21px}.field{padding:12px 0}.tools{gap:7px}.box,.right{padding:13px}.amounts>div+div{padding-left:10px}.amounts{gap:9px}.amounts b{letter-spacing:-.45px;font-size:23px}.amounts span{font-size:12px}.hero{padding:14px}.hero .formula{font-size:14px}.scroller td,.scroller th{font-size:12.5px;padding:10px 4px}.scroller th:first-child,.scroller td:first-child{width:46%;padding-left:6px}.scroller td small{font-size:11.5px}.scroller th b{font-size:12px}.summary td:last-child,.summary td:nth-child(2){font-size:13.5px}.compare h3{font-size:17px}.explain p{font-size:14.5px}.status{font-size:11px}.term{font-size:13px}#advanced .field{grid-template-columns:minmax(0,1fr) 101px}}
+@media print{body{background:white;font-size:10pt}.wrap{width:96%}header{background:white;color:#101932}.brand strong,.brand span,.brand small{color:#101932}.grid{display:block}.tools,#jump,#back,.reset{display:none!important}.box,.right{padding:0;border:none}.hero{background:#eef2ff!important;color:#101932}.hero *{color:#101932!important}.left{break-after:page}tr,.hero,.field{break-inside:avoid}.right{margin-top:12px}}
+
+.models{display:flex;align-items:center;margin:-4px 0 19px;gap:12px;padding:12px 16px;border:1px solid #d5deef;border-radius:14px;background:white}.models>label{font-weight:655;color:#1c2a48;white-space:nowrap}.models select{max-width:100%;font:inherit;font-weight:650;font-size:15px;min-width:268px;border:1px solid #bdcbf4;color:#1234b8;padding:10px 12px;border-radius:9px;background:#eff3ff}.models p{font-size:13px;line-height:1.4;color:#4b5c77}.models p strong{color:#142b66}.ratecard{padding:10px 13px;background:#edf3ff;border-radius:9px;font-size:14px;margin:9px 0 2px;color:#143586}.ratecard span{white-space:nowrap;font-weight:690}.ratescompare{margin:18px 0 0}.ratescompare p{font-size:14px;color:#52637d;margin:6px 0 10px}.ratescompare h3{font-size:18px}.ratescompare td:first-child,.ratescompare th:first-child{width:37%}.ratescompare tr.selected td{background:#edf4ff;font-weight:690}.ratescompare td,.ratescompare th{font-size:13.6px}.explain p{line-height:1.4}.models select:focus-visible{outline:2px solid #1541d4}
+@media(max-width:890px){.models{align-items:flex-start;flex-wrap:wrap;gap:8px}.models label{align-self:center}.models select{flex-grow:1}.models p{width:100%}}
+@media(max-width:550px){.models{padding:10px 12px;gap:5px;margin:0 0 12px}.models label{font-size:13px}.models select{width:100%;min-width:0;font-size:14px}.models p{font-size:12px}.ratescompare td,.ratescompare th{font-size:12px;padding:9px 3px}.ratecard{font-size:13px}.ratescompare td:first-child,.ratescompare th:first-child{width:33%}}
+</style></head>
+<body>
+<header><div class="wrap brand"><strong>Отклик</strong><span>Экономика подписки</span><small>Плановые значения, доллары США</small></div></header>
+<main class="wrap">
+<h1>Сколько остаётся от одной подписки?</h1>
+<p class="sub">Одна компания оплачивает одно приложение. Сравните четыре сценария или измените параметры расчёта.</p>
+<div class="tools" role="group" aria-label="Готовые сценарии">
+<button id="base" aria-pressed="true">Базовый расчёт<small>100 подписок по $20 в месяц</small></button>
+<button id="small" aria-pressed="false">Первые 8 клиентов<small>Общие расходы делим на 8 вместо 100</small></button>
+<button id="support" aria-pressed="false">30 минут поддержки<small>На одного клиента вместо 12 минут</small></button>
+<button id="sale" aria-pressed="false">Привлечение за $90<small>Новый клиент обходится в $90 вместо $36</small></button>
+</div>
+<div class="models"><label for="provider">Тариф ИИ</label><select id="provider" aria-describedby="providerHelp"><option value="gpt">GPT-5 mini · как на слайде 8</option><option value="peak">DeepSeek V4.1 Flash · пик</option><option value="off">DeepSeek V4.1 Flash · вне пика</option><option value="other">Свои ставки за токены</option></select><p id="providerHelp"></p></div>
+<noscript><div class="nojs">Для пересчёта откройте файл в браузере с включённым JavaScript.</div></noscript>
+<div class="grid">
+<aside class="left box" id="settings">
+<div class="head"><h2>Параметры расчёта</h2><button class="reset" id="reset">Сбросить</button></div>
+<div id="params"></div>
+<details id="advanced"><summary>Ставки и комиссии</summary><p class="small">Здесь можно изменить расходы, заложенные в модель. Все ставки, кроме цены токенов, взяты для примера.</p><div id="rates"></div></details>
+<p class="note">Один запрос к ИИ обрабатывает один отзыв. Токен — фрагмент текста, по которому провайдер считает стоимость запроса.</p>
+<a id="back" class="jump" style="display:none" href="#results">К результату ↑</a>
+</aside>
+<section class="right" id="results"><div class="head"><h2>Результат за месяц</h2><span class="status" id="mode">Базовый расчёт</span></div>
+<div id="warn" role="alert" class="bad" hidden></div>
+<div id="out">
+<div id="live" aria-live="polite" aria-atomic="true"></div>
+<a id="jump" class="jump" style="display:none" href="#settings">Изменить параметры ↓</a>
+<div id="breakdown"></div>
+<div id="impact"></div>
+</div></section>
+</div>
+<footer class="source">Это модель для учебного проекта. Налоги, разработка и дополнительные часы основателя в результат не включены. В демонстрации нет платных запросов. Тарифы API на 16.12.2026 — <a href="https://developers.openai.com/api/docs/models/gpt-5-mini" target="_blank" rel="noopener noreferrer">OpenAI, GPT-5 mini</a> и <a href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash</a>. Для DeepSeek взяты входные токены без кэширования. Расчёт не запускает внешние модели. Все изменения действуют до закрытия страницы.</footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const defs=[
+ ['price','Цена подписки','$',20,'Сколько компания платит нам за одно приложение в месяц. Это наша выручка.',0,100000,2],
+ ['apps','Платящие клиенты','',100,'Количество активных подписок. На них делим общие расходы сервиса.',1,1000000,0],
+ ['count','Отзывов за месяц','',1000,'Сколько отзывов обрабатываем для одного приложения. Каждый отзыв требует одного запроса к ИИ.',1,1000000,0],
+ ['time','Поддержка одного клиента','мин',12,'Сколько минут в месяц мы тратим на помощь компании. Время её сотрудников сюда не входит.',0,100000,2],
+ ['cac','Привлечение клиента','$',36,'Сколько мы тратим один раз, чтобы получить платящего клиента. Учитываем рекламу и работу отдела продаж.',0,1000000,2],
+ ['life','Срок подписки','мес.',6,'Сколько месяцев в среднем платит клиент. На этот срок распределяем разовые затраты на продажу.',1,1200,0],
+ ['fixed','Общие расходы в месяц','$',400,'Сумма на весь сервис. В примере это $80 на данные, $200 на их проверку, $10 на обучение и $110 на общие серверы.',0,10000000,2],
+ ['tin','Входные токены','',800,'Сколько текста ИИ получает на один отзыв. Сюда входят сам отзыв, инструкция и сведения о приложении.',0,1000000,0],
+ ['tout','Выходные токены','',200,'Сколько оплачиваемых токенов ИИ создаёт за один запрос, включая ответ, разбор и возможные рассуждения.',0,1000000,0],
+ ['hour','Час поддержки','$',20,'Стоимость часа нашего специалиста. Умножаем ставку на число минут и делим на 60.',0,100000,2],
+ ['fee','Комиссия с платежа','%',3,'Часть цены подписки, которую забирает платёжный сервис.',0,100,3],
+ ['flat','Сбор за платёж','$',.30,'Добавляется к проценту при каждой ежемесячной оплате.',0,100000,3],
+ ['infra','Сервер на приложение','$',1,'Дополнительные ресурсы для одного клиента в месяц, сверх общих расходов на сервис.',0,100000,3],
+ ['pin','Миллион входных токенов','$',.25,'Ставка за обработку текста, который мы передаём модели.',0,100000,5],
+ ['pout','Миллион выходных токенов','$',2,'Ставка за текст, который модель создаёт в ответ.',0,100000,5]
+];
+const providers={gpt:{name:'GPT-5 mini',pin:.25,pout:2},peak:{name:'DeepSeek · пик',pin:.3,pout:1.2},off:{name:'DeepSeek · вне пика',pin:.15,pout:.6}};
+const presets={base:{},small:{apps:8},support:{time:30},sale:{cac:90}};
+const labels={base:'Базовый расчёт',small:'Первые 8 клиентов',support:'30 минут поддержки',sale:'Привлечение за $90',custom:'Свой расчёт'};
+const field=([id,label,u,v,help,min,max,places])=>'<div class="field" id="row-'+id+'"><div><label for="'+id+'">'+label+'</label><div class="help" id="hint-'+id+'">'+help+'</div></div><div class="num"><input id="'+id+'" inputmode="'+(places?'decimal':'numeric')+'" autocomplete="off" maxlength="15" aria-describedby="hint-'+id+'" value="'+String(v).replace('.',',')+'" aria-label="'+label+(u?', '+u:'')+'"><span>'+u+'</span></div></div>';
+const block=(title,from,to)=>'<fieldset class="group"><legend>'+title+'</legend>'+defs.slice(from,to).map(field).join('')+'</fieldset>';
+$('params').innerHTML=block('Подписка и нагрузка',0,3)+block('Продажи и обслуживание',3,7)+block('Обработка одного отзыва',7,9);
+$('rates').innerHTML=defs.slice(9).map(field).join('');
+const num=(n,d=2)=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:d});
+const usdExact=n=>'$'+n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:5});
+const usd=(n,p=2)=>{const a=Math.abs(n);return (n<0&&a>=.5*10**(-p)?'−':'')+'$'+a.toLocaleString('ru-RU',{minimumFractionDigits:p,maximumFractionDigits:p})};
+const dollars=n=>Number.isInteger(n)?'$'+num(n,0):'$'+n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:5});
+
+const cls=n=>n<=-.005?'neg':n>=.005?'pos':'';
+const cap=(v,l)=>Math.floor((v*l+1e-8)*100)/100;
+function params(){
+ const obj={},errors=[];
+ for(const [id,title,u,v,help,min,max,places] of defs){
+  let raw=$(id).value.trim().replace(/[\s\u00a0\u202f]/g,'').replace(',','.');
+  let x=Number(raw),ok=/^\d+(?:\.\d*)?$/.test(raw)&&Number.isFinite(x)&&x>=min&&x<=max&&(!raw.includes('.')||raw.split('.')[1].length<=places);
+  $('row-'+id).classList.toggle('changed',ok&&x!==v);
+  $(id).setAttribute('aria-invalid',!ok?'true':'false');
+  $(id).parentNode.style.borderColor=ok?'':'#c6282e';$(id).parentNode.style.background=ok?'':'#fff1ec';
+  if(!ok)errors.push('Поле «'+title+'» принимает '+(places?'число с точностью до '+places+' знаков после запятой':'целое число')+' от '+num(min)+' до '+num(max)+'.');
+  obj[id]=x;
+ }
+ $('warn').textContent=errors.join(' ');$('warn').hidden=!errors.length;$('out').hidden=!!errors.length;
+ return errors.length?null:obj;
+}
+function scenario(params){
+ let active=Object.keys(presets).find(k=>params&&defs.slice(0,13).every(([id,name,u,v])=>params[id]===(presets[k][id]??v)))||'custom';
+ $('mode').textContent=labels[active];
+ for(const k of Object.keys(presets))$(k).setAttribute('aria-pressed',String(k===active));
+ return active;
+}
+function compute(o,n){
+ const unitCost=(o.tin*o.pin+o.tout*o.pout)/1e6;
+ const model=n*unitCost,staff=o.hour*o.time/60,bank=o.price*o.fee/100+o.flat,server=o.infra;
+ const direct=model+staff+bank+server;
+ const subtotal=o.price-direct;
+ const cacMonth=o.cac/o.life,shared=o.fixed/o.apps;
+ const net=subtotal-cacMonth-shared;
+ return {unitCost,model,bank,server,staff,direct,subtotal,cacMonth,shared,net,total:net*o.apps,afterAcq:subtotal-cacMonth};
+}
+function write(){
+ const o=params(),mode=scenario(o);if(!o)return;
+ const {price,apps,count,time,cac,life,fixed,tin,tout,hour,fee,flat,infra,pin,pout}=o;
+ const m=compute(o,count),ten=compute(o,count*10);
+ const {unitCost,model,bank,staff,direct,subtotal,cacMonth,shared,net,total,afterAcq}=m;
+ const cat=cls(net),kind=cat==='neg'?'Убыток':cat==='pos'?'Положительный результат':'Нулевой результат';
+ const lead=cat==='neg'?'Почему получился минус?':cat==='pos'?'Откуда берётся плюс?':'Почему результат близок к нулю?';
+ const current=$('provider').value;
+ const providerName=providers[current]?.name||'Свои ставки';
+ const pricePerReview=price/count;
+ const billed=Number((pricePerReview).toPrecision(6));
+ const paid=billed>0&&billed<.000001?'меньше $0,000001':'$'+num(billed,6);
+ const rateLabel=unitCost===0?'$0':unitCost<.00000001?'меньше $0,00000001':'$'+num(unitCost,8);
+ $('providerHelp').innerHTML='<strong>За 1 млн токенов</strong> &nbsp; '+usdExact(pin)+' за вход и '+usdExact(pout)+' за выход. '+(current==='gpt'?'Это базовые ставки презентации.':current==='other'?'Задайте собственные цены в разделе «Ставки и комиссии».':'Без скидки за кэш. Вне пика обе ставки вдвое ниже.');
+ let reason;
+ if(mode==='base')reason='После прямых расходов остаётся '+usd(subtotal)+'. Разовые $36 за привлечение клиента делим на шесть месяцев и получаем $6 в месяц. Ещё $4 уходит на общие расходы. Итог на приложение — '+usd(net)+'.';
+ else if(mode==='sale')reason='Клиент платит те же $20. На его привлечение мы потратили $90 вместо $36. Делим $90 на шесть месяцев и получаем $15 в месяц. После прямых расходов осталось '+usd(subtotal)+'. Уже не хватает '+usd(cacMonth-subtotal)+', а ещё $4 нужно на общие расходы. Итого убыток '+usd(-net)+'.';
+ else if(mode==='small')reason='Общие расходы $400 делим всего на 8 клиентов. Получается $50 на подписку вместо $4. После прямых расходов и привлечения остаётся '+usd(afterAcq)+'. На каждое приложение не хватает '+usd(-net)+'.';
+ else if(mode==='support')reason='На помощь клиенту уходит 30 минут вместо 12. При ставке $20 в час это $10 вместо $4. Дополнительные $6 расходов превращают базовые '+usd(net+6)+' в убыток '+usd(-net)+'.';
+ else {
+  const net0=net<-.005?'не хватает '+usd(-net):net>=.005?'остаётся '+usd(net):'получается около нуля';
+  reason='Компания платит '+usd(price)+'. Обработка и обслуживание обходятся в '+usd(direct)+'. На поиск клиента приходится '+usd(cacMonth)+' в месяц, на общие расходы — '+usd(shared)+'. В итоге '+net0+' на одну подписку.';
+ }
+ const amount=(n)=>cls(n)==='pos'?'+'+usd(n):usd(n);
+ const eq=usd(subtotal)+' − '+usd(cacMonth)+' − '+usd(shared)+' = '+usd(net);
+ const formula=[subtotal,cacMonth,shared].some(a=>Math.abs(a*100-Math.round(a*100))>1e-6)?eq.replace(' = ',' ≈ '):eq;
+ $('live').innerHTML='<div class="hero '+(cat==='neg'?'loss':cat==='pos'?'gain':'zero')+'"><div class="pill">'+kind+' · '+num(count)+' '+plural(count,'отзыв','отзыва','отзывов')+' · '+providerName+'</div><div class="amounts"><div><span>За одно приложение</span><b id="answer">'+amount(net)+'</b></div><div><span>За '+num(apps)+' '+plural(apps,'приложение','приложения','приложений')+'</span><b id="total">'+amount(total)+'</b></div></div><div class="formula" id="formula">'+formula+'</div></div><div class="explain"><h3>'+lead+'</h3><p id="reason">'+reason+'</p><div class="ratecard" id="perReview">На один отзыв приходится <span>'+paid+'</span> из подписки. Нам один запрос к ИИ стоит <span>'+rateLabel+'</span>. За '+count.toLocaleString('ru-RU')+' '+plural(count,'отзыв','отзыва','отзывов')+' на ИИ уходит <span>'+usd(model)+'</span>.</div></div>';
+ const r=(label,help,a,b=a,style='')=>'<tr class="'+style+'"><td><b>'+label+'</b><small>'+help+'</small></td><td class="'+(style==='summary'||style==='subtotal'?cls(a):'')+'"> '+(style==='summary'?amount(a):usd(a))+'</td><td class="'+(style==='summary'||style==='subtotal'?cls(b):'')+'"> '+(style==='summary'?amount(b):usd(b))+'</td></tr>';
+ const rate=unitCost===0?'$0':unitCost<.00000001?'меньше $0,00000001':'$'+num(unitCost,8);
+ const title='<div class="compare"><h3>Как считается одна подписка</h3><p class="desc">Для сравнения увеличиваем число отзывов в 10 раз при той же цене подписки. Меняется только расход на ИИ. Знак «−» обозначает расход.</p></div>';
+ const countLabel=v=>num(v)+' '+plural(v,'отзыв','отзыва','отзывов');
+ const table='<div class="scroller"><table aria-label="Расчёт за месяц на одно приложение"><thead><tr><th>На одно приложение за месяц</th><th><b>'+countLabel(count)+'</b>Выбрано</th><th><b>'+countLabel(count*10)+'</b>Нагрузка ×10</th></tr></thead><tbody>'+
+ r('Платёж клиента','Выручка за месяц по тарифу',price)+
+ r('Обработка отзывов ИИ',rate+' за запрос × число отзывов',-model,-ten.model)+
+ r('Помощь клиенту',num(time)+' мин / 60 × '+dollars(hour)+' за час',-staff)+
+ r('Комиссия за платёж',num(fee,3)+'% от '+usd(price)+' плюс '+dollars(flat),-bank)+
+ r('Сервер для клиента','Ресурсы для одного приложения',-infra)+
+ r('После прямых расходов','Платёж минус четыре расхода выше. Это промежуточный итог.',subtotal,ten.subtotal,'subtotal')+
+ r('Привлечение в расчёте на месяц',dollars(cac)+' за нового клиента / '+num(life)+' '+plural(life,'месяц','месяца','месяцев')+' подписки',-cacMonth)+
+ r('Общие расходы на подписку',dollars(fixed)+' на весь сервис / '+num(apps)+' '+plural(apps,'подписку','подписки','подписок'),-shared)+
+ r('Результат за месяц','До налогов и разработки',net,ten.net,'summary')+
+ '</tbody></table></div>';
+ $('breakdown').innerHTML=title+table+
+ '<div class="term"><b>Что такое «вклад»?</b> Это деньги, которые остаются после прямых расходов. В таблице это строка «После прямых расходов». Из неё вычитаем только привлечение и долю общих расходов.</div>';
+ const maxCAC=cap(subtotal-shared,life);
+ const breakeven=afterAcq>1e-9?Math.max(1,Math.ceil(fixed/afterAcq-1e-10)):(Math.abs(afterAcq)<1e-9&&fixed===0?1:0);
+ let whyBE=breakeven>0?'Минимум <b>'+num(breakeven)+' '+plural(breakeven,'платящий клиент','платящих клиента','платящих клиентов')+'</b>. '+(fixed===0?'В этом расчёте нет общих расходов.':'После прямых расходов и привлечения с каждой подписки остаётся '+usd(afterAcq)+'. Делим '+dollars(fixed)+' на эту сумму и округляем число подписок вверх.'):afterAcq<0?'Увеличение числа подписок не покроет расходы. Ещё до распределения общих затрат на каждой подписке не хватает <b>'+usd(-afterAcq)+'</b>.':'После прямых расходов и привлечения ничего не остаётся на оплату общих расходов.';
+ let whyCap=maxCAC>=0?'При '+num(apps)+' '+plural(apps,'активной подписке','активных подписках','активных подписках')+' предел — <b id="cap">'+usd(maxCAC)+'</b> за одного клиента. За каждый месяц после прямых и общих расходов остаётся '+usd(subtotal-shared)+'. За '+num(life)+' '+plural(life,'месяц','месяца','месяцев')+' это '+usd(maxCAC)+'. '+(cac>maxCAC?'Сейчас привлечение дороже на '+usd(cac-maxCAC)+'.':'При большей сумме результат будет отрицательным.'):'При такой нагрузке даже бесплатное привлечение не покроет прямые и общие расходы. Сначала нужно изменить выручку или затраты.';
+ const months=subtotal<=1e-9?Infinity:cac/subtotal;
+ const whyPay=cac===0?'На привлечение ничего не потрачено.':Number.isFinite(months)?'Около <b>'+num(months)+' мес.</b> до учёта общих расходов. Делим '+dollars(cac)+' на '+usd(subtotal)+' в месяц. '+(months>life?'Клиент платит только '+num(life)+' '+plural(life,'месяц','месяца','месяцев')+', так что за этот срок привлечение не окупится.':'Срок подписки в расчёте — '+num(life)+' '+plural(life,'месяц','месяца','месяцев')+'.'):'При текущей цене прямые расходы поглощают всю выручку, и привлечение не окупится.';
+ const stress=cls(ten.net)==='neg'?'убыток '+usd(-ten.net):cls(ten.net)==='pos'?'плюс '+usd(ten.net):'около нуля';
+ $('impact').innerHTML='<div class="hints"><div><h3>Что изменится при десятикратной нагрузке?</h3><p>Обработка будет стоить '+usd(ten.model)+' вместо '+usd(model)+'. При той же цене подписки получится <b>'+stress+'</b> на приложение в месяц.</p></div><div><h3>Сколько можно потратить на нового клиента?</h3><p>'+whyCap+'</p></div><div><h3>Сколько клиентов нужно для выхода в ноль?</h3><p>'+whyBE+'</p></div><div><h3>За какой срок окупится привлечение?</h3><p>'+whyPay+'</p></div></div><details><summary>Как получилась цена одного запроса к ИИ?</summary><p class="muted">Умножаем число входных и выходных токенов на их отдельные ставки за миллион. Складываем и делим на миллион.</p><p>('+num(tin)+' × '+dollars(pin)+' + '+num(tout)+' × '+dollars(pout)+') / 1 000 000 = <b>'+rate+'</b></p><p class="muted">В базовом расчёте это один отзыв. Другие ставки можно задать в разделе «Ставки и комиссии».</p></details><div class="note">Суммы округлены до центов после вычислений. Расход на привлечение распределён по оплачиваемым месяцам, хотя фактически деньги могут быть потрачены заранее.</div>';
+ const comparisons=Object.entries(providers).map(([id,t])=>{
+   const a=compute({...o,pin:t.pin,pout:t.pout},count),b=compute({...o,pin:t.pin,pout:t.pout},count*10);
+   return '<tr class="'+(id===current?'selected':'')+'"><td>'+t.name+'</td><td>'+usd(a.model)+'</td><td class="'+cls(a.net)+'">'+amount(a.net)+'</td><td class="'+cls(b.net)+'">'+amount(b.net)+'</td></tr>';
+ }).join('');
+ const compare='<div class="ratescompare"><h3>Как модель влияет на результат</h3><p>На одно приложение в месяц. Число токенов на отзыв одинаковое для всех моделей. Фактическая длина ответа и его качество могут различаться.</p><div class="scroller"><table aria-label="Сравнение моделей"><thead><tr><th>Тариф ИИ</th><th>За ИИ</th><th>Итог</th><th>Итог ×10</th></tr></thead><tbody>'+comparisons+'</tbody></table></div><p>«За ИИ» — только оплата запросов. «Итог» — после всех учтённых расходов. «Итог ×10» — при десятикратном числе отзывов и той же подписке.</p></div>';
+ $('impact').insertAdjacentHTML('afterbegin',compare);
+
+}
+function plural(x,a,b,c){return x%100>=11&&x%100<=14?c:x%10===1?a:x%10>=2&&x%10<=4?b:c}
+function setMode(mode,reset=false){
+ if(reset)$('provider').value='gpt';
+ for(const [id,,,v] of defs){
+  if(id==='pin'||id==='pout')continue;
+  $(id).value=String(presets[mode][id]??v).replace('.',',');
+ }
+ applyRate();
+}
+function applyRate(){
+ const chosen=providers[$('provider').value];
+ if(chosen){$('pin').value=String(chosen.pin).replace('.',',');$('pout').value=String(chosen.pout).replace('.',',')}
+ else $('advanced').open=true;
+ write();
+}
+for(const k of Object.keys(presets))$(k).onclick=()=>setMode(k);
+$('provider').onchange=applyRate;
+$('reset').onclick=()=>setMode('base',true);
+for(const [id] of defs)$(id).addEventListener('input',()=>{
+ if(['pin','pout'].includes(id)){
+   const v1=+$('pin').value.replace(',','.'),v2=+$('pout').value.replace(',','.');
+   $('provider').value=Object.keys(providers).find(k=>providers[k].pin===v1&&providers[k].pout===v2)||'other';
+ }
+ write();
+});
+if(location.hash==='#deepseek')$('provider').value='peak';
+applyRate();
+
+</script></body></html>
